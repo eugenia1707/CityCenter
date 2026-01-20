@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Торгово-развлекательный комплекс Сити Центр">
+    <title>Сити Центр Находка</title>
+</head>
+<body>
+    <header>
+        <img src="img/logo.webp" alt="logo" width="250">
+    </header>
+    
+    <nav>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="abouts.html">О НАС</a>
+        <a href="brend.html">БРЕНДЫ</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+        <a href="reg.html">РЕГИСТРАЦИЯ</a>
+    </nav>
+
+    <main>
+    <div class="container">
+        <h1>Личный кабинет</h1>
+    </div>
+
+     <div class="profile-card">
+                <div class="profile-header" onclick="toggleProfileDetails()">
+                    <div class="avatar">
+                        <img src="img/ava.webp" alt="Аватар">
+                    </div>
+                    <div class="user-info">
+                        <h1>Анна Ереметьева</h1>
+                    </div>
+                    <div class="toggle-icon" id="profileToggle">▼</div>
+                </div>
+                
+                <div class="profile-details" id="profileDetails">
+                    <div class="detail-item">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">annaerm@mail.ru</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Телефон:</span>
+                        <span class="detail-value">+7 (123) 456-78-90</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Дата регистрации:</span>
+                        <span class="detail-value">12.05.2024</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="promotions-card">
+                <div class="card-header" onclick="togglePromotions()">
+                    <h2>
+                        <span class="card-icon">🎁</span>
+                        Акции и новинки
+                    </h2>
+                    <div class="toggle-icon" id="promotionsToggle">▼</div>
+                </div>
+                
+                <div class="card-content" id="promotionsContent">
+                    <div class="promotion-item">
+                        <div class="promotion-brand">
+                            <span class="promotion-type" style="background: #ff6b6b;">АКЦИЯ</span>
+                            KariKIDS
+                        </div>
+                        <div class="promotion-text">Скидка 15% на первую покупку</div>
+                        <div class="promotion-date">Действует до 30.12.2025</div>
+                    </div>
+                    
+                    <div class="promotion-item">
+                        <div class="promotion-brand">
+                            <span class="promotion-type" style="background: #118ab2;">НОВИНКА</span>
+                            Anna Verdi
+                        </div>
+                        <div class="promotion-text">Коллекция осень-зима 2025</div>
+                        <div class="promotion-date">Новая коллекция уже в магазине</div>
+                    </div>
+                    
+                    <div class="promotion-item">
+                        <div class="promotion-brand">
+                            <span class="promotion-type" style="background: #ff6b6b;">АКЦИЯ</span>
+                            KANZLER
+                        </div>
+                        <div class="promotion-text">Скидка 10% на пиджаки</div>
+                        <div class="promotion-date">Действует до 15.01.2026</div>
+                    </div>
+                    
+                    <div class="promotion-item">
+                        <div class="promotion-brand">
+                            <span class="promotion-type" style="background: #ff6b6b;">АКЦИЯ</span>
+                            Miss Poem
+                        </div>
+                        <div class="promotion-text">Скидка 15% на рубашки и джинсы из новой коллекции</div>
+                        <div class="promotion-date">Действует до 20.01.2026</div>
+                    </div>
+                    
+                    <div class="promotion-item">
+                        <div class="promotion-brand">
+                            <span class="promotion-type" style="background: #ff6b6b;">АКЦИЯ</span>
+                            ATLANTIC
+                        </div>
+                        <div class="promotion-text">Скидка 10% на парные наборы</div>
+                        <div class="promotion-date">Действует до 10.01.2026</div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="login.html" class="logout-btn" onclick="logout()">Выйти из аккаунта</a>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Сити Центр Находка. Все права защищены.</p>
+    </footer>
+    
+    <script>
+        // Загружаем данные пользователя
+        const userDataStr = localStorage.getItem('user_' + currentUser);
+        if (userDataStr) {
+            const userData = JSON.parse(userDataStr);
+            
+            document.querySelector('.user-info h1').textContent = userData.name || 'Анна Ереметьева';
+            document.querySelector('.detail-item:nth-child(1) .detail-value').textContent = ' ' + userData.email;
+            
+            if (userData.phone) {
+                document.querySelector('.detail-item:nth-child(2) .detail-value').textContent = ' ' + userData.phone;
+            }
+            
+            if (userData.registrationDate) {
+                const date = new Date(userData.registrationDate);
+                document.querySelector('.detail-item:nth-child(3) .detail-value').textContent = 
+                    date.toLocaleDateString('ru-RU');
+            }
+        }
+        
+        // Функция для показа/скрытия деталей профиля
+        function toggleProfileDetails() {
+            const details = document.getElementById('profileDetails');
+            const toggle = document.getElementById('profileToggle');
+            
+            details.classList.toggle('show');
+            toggle.textContent = details.classList.contains('show') ? '▲' : '▼';
+        }
+        
+        // Функция для сворачивания/разворачивания акций
+        function togglePromotions() {
+            const content = document.getElementById('promotionsContent');
+            const toggle = document.getElementById('promotionsToggle');
+            
+            content.classList.toggle('collapsed');
+            toggle.textContent = content.classList.contains('collapsed') ? '▲' : '▼';
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Детали профиля скрыты по умолчанию
+            document.getElementById('profileDetails').classList.remove('show');
+            document.getElementById('profileToggle').textContent = '▼';
+        });
+    </script>
+</body>
+</html>

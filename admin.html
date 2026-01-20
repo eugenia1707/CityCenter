@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Панель администратора Сити Центр Находка">
+    <title>Админ-панель | Сити Центр Находка</title>
+    <style>
+       
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <img src="img/logo.webp" alt="logo" width="250">
+    </header>
+    
+    <nav>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="abouts.html">О НАС</a>
+        <a href="brend.html">БРЕНДЫ</a>
+        <a href="contacts.html">КОНТАКТЫ</a>
+        <a href="reg.html">РЕГИСТРАЦИЯ</a>
+    </nav>
+
+    <main>
+        <div class="container">
+            <h1>Панель администратора</h1>
+        </div>
+        <div class="admin-container">          
+            
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <div class="card-header-admin">
+                        <div class="card-icon-admin">📊</div>
+                        <h2>Статистика</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">1,245</span>
+                            <span class="stat-label">Пользователей</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">9</span>
+                            <span class="stat-label">Брендов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Акций</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">98%</span>
+                            <span class="stat-label">Посещаемость</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="card-header-admin">
+                        <div class="card-icon-admin">👥</div>
+                        <h2>Последние регистрации</h2>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Анна Ереметьева</td>
+                                <td>annaerm@mail.ru</td>
+                                <td>12.05.2024</td>
+                                <td><span class="status-badge status-active">Активен</span></td>
+                            </tr>
+                            <tr>
+                                <td>Мария Сидорова</td>
+                                <td>maria@mail.ru</td>
+                                <td>14.12.2025</td>
+                                <td><span class="status-badge status-active">Активен</span></td>
+                            </tr>
+                            <tr>
+                                <td>Елена Васнецова</td>
+                                <td>elena@mail.ru</td>
+                                <td>12.12.2025</td>
+                                <td><span class="status-badge status-active">Активен</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <a href="login.html" class="logout-btn" onclick="logout()">Выйти из аккаунта</a>
+    </main>
+    <footer>
+        <p>&copy; 2023 Сити Центр Находка. Все права защищены.</p>
+    </footer>
+</body>
+</html>
